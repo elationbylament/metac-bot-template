@@ -720,14 +720,14 @@ if __name__ == "__main__":
         extra_metadata_in_explanation=True,
         llms={
             "default": GeneralLlm(
-                model="openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+                model="openrouter/openrouter/free",
                 temperature=0.3,
                 timeout=160,
                 allowed_tries=1,
             ),
-            "summarizer": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+            "summarizer": "openrouter/openrouter/free",
             "researcher": "no_research",
-            "parser": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+            "parser": "openrouter/openrouter/free",
         },
     )
 
