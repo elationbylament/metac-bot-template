@@ -1,6 +1,7 @@
 import argparse
 import asyncio
 import logging
+import os
 from datetime import datetime, timezone
 from typing import Literal
 
@@ -712,7 +713,7 @@ if __name__ == "__main__":
     # uncomment and edit to pin specific models.
     template_bot = SpringTemplateBot2027(
         research_reports_per_question=1,
-        predictions_per_research_report=1,
+        predictions_per_research_report=3,
         use_research_summary_to_forecast=False,
         publish_reports_to_metaculus=publish_to_metaculus,
         folder_to_save_reports_to=None,
@@ -720,14 +721,30 @@ if __name__ == "__main__":
         extra_metadata_in_explanation=True,
         llms={
             "default": GeneralLlm(
-                model="openrouter/openrouter/free",
+                model="openai/deepseek-v4.1-flash",
+                api_base="https://opencode.ai/zen/go/v1",
+                api_key=os.environ["OPENCODE_API_KEY"],
                 temperature=0.3,
-                timeout=160,
-                allowed_tries=1,
+                timeout=210,
+                allowed_tries=2,
             ),
-            "summarizer": "openrouter/openrouter/free",
+            "summarizer": GeneralLlm(
+                model="openai/deepseek-v4.1-flash",
+                api_base="https://opencode.ai/zen/go/v1",
+                api_key=os.environ["OPENCODE_API_KEY"],
+                temperature=0.3,
+                timeout=210,
+                allowed_tries=2,
+            ),
             "researcher": "no_research",
-            "parser": "openrouter/openrouter/free",
+            "parser": GeneralLlm(
+                model="openai/deepseek-v4.1-flash",
+                api_base="https://opencode.ai/zen/go/v1",
+                api_key=os.environ["OPENCODE_API_KEY"],
+                temperature=0.3,
+                timeout=210,
+                allowed_tries=2,
+            ),
         },
     )
 
